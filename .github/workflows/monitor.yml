@@ -1,0 +1,20 @@
+name: Bybit Monitor Trigger
+
+on:
+  schedule:
+    - cron: '* * * * *'  # Every minute (GitHub minimum)
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Monitor x6 (every 10 seconds)
+        run: |
+          for i in 1 2 3 4 5 6; do
+            curl -s -X POST "https://your-worker.workers.dev/monitor" \
+              -H "Authorization: Bearer ${{ secrets.PUSH_TOKEN }}" \
+              -H "Content-Type: application/json"
+            echo "Ping $i sent"
+            sleep 10
+          done
